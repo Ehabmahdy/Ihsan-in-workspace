@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس السعادة المهنية - منازل الإحسان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2C5F2D;
+            --secondary: #97BC62;
+            --accent: #E8B86D;
+            --background: #F8F9FA;
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --white: #FFFFFF;
+            --gradient-start: #2C5F2D;
+            --gradient-end: #1a3a1b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Dubai', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+            direction: rtl;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background Circles */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .bg-circle-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        
+        .bg-circle-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: 5s;
+        }
+        
+        .bg-circle-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--white);
+            top: 50%;
+            left: 10%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-icon {
+            font-size: 6em;
+            margin-bottom: 20px;
+            display: block;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+        
+        .hero-description {
+            font-size: 1.2em;
+            opacity: 0.85;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .main-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            border: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(151, 188, 98, 0.1) 0%, rgba(44, 95, 45, 0.1) 100%);
+            transition: width 0.4s ease;
+            z-index: 0;
+        }
+        
+        .action-card:hover::before {
+            width: 100%;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            border-color: var(--secondary);
+        }
+        
+        .action-card-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .action-icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .action-title {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .action-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .action-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, #d4a05d 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+        
+        .features-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: linear-gradient(135deg, rgba(151, 188, 98, 0.1) 0%, rgba(44, 95, 45, 0.1) 100%);
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.4em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .feature-text {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .manazil-preview {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .manazil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .manzil-badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(44, 95, 45, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .manzil-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(44, 95, 45, 0.5);
+        }
+        
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            color: var(--text-light);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer-logo {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .footer-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .features-section,
+            .manazil-preview {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+    
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <span class="hero-icon">🌟</span>
+            <h1 class="hero-title">مقياس السعادة المهنية</h1>
+            <p class="hero-subtitle">قياس وتطوير السعادة في بيئة العمل من خلال منازل الإحسان السبعة</p>
+            <p class="hero-description">
+                منصة إسلامية مبتكرة تجمع بين التراث الروحي العميق والقياس العلمي الدقيق لبناء بيئة عمل إيمانية متميزة
+            </p>
+        </div>
+
+        <!-- Main Actions -->
+        <div class="main-actions">
+            <a href="manzil_selection.html" class="action-card">
+                <div class="action-card-content">
+                    <span class="action-icon">📝</span>
+                    <h3 class="action-title">ابدأ التقييم</h3>
+                    <p class="action-description">
+                        قيّم مستواك في المنازل السبعة من خلال تقييم مرن ومقسم حسب كل منزلة
+                    </p>
+                    <span class="action-badge">تقييم تفاعلي</span>
+                </div>
+            </a>
+            
+            <a href="dashboard.html" class="action-card">
+                <div class="action-card-content">
+                    <span class="action-icon">📊</span>
+                    <h3 class="action-title">لوحة المعلومات</h3>
+                    <p class="action-description">
+                        استعرض نتائجك التفصيلية ومستواك في كل منزلة برسوم بيانية تفاعلية
+                    </p>
+                    <span class="action-badge">تحليل بصري</span>
+                </div>
+            </a>
+            
+            <a href="scenarios_game.html" class="action-card">
+                <div class="action-card-content">
+                    <span class="action-icon">🎭</span>
+                    <h3 class="action-title">لعبة المواقف</h3>
+                    <p class="action-description">
+                        تفاعل مع مواقف عملية واختبر فهمك للمنازل بطريقة ممتعة وتربوية
+                    </p>
+                    <span class="action-badge">تعلم بالممارسة</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Manazil Preview -->
+        <div class="manazil-preview">
+            <h2 class="section-title">🕌 المنازل السبعة الكبرى</h2>
+            <p class="section-subtitle">أساس القياس والتطوير الروحي المهني</p>
+            
+            <div class="manazil-grid">
+                <div class="manzil-badge">🌙 التقوى</div>
+                <div class="manzil-badge">✨ اليقين</div>
+                <div class="manzil-badge">🤲 التوكل</div>
+                <div class="manzil-badge">🕊️ التسليم</div>
+                <div class="manzil-badge">😌 الرضا</div>
+                <div class="manzil-badge">🙏 العبودية</div>
+                <div class="manzil-badge">❤️ محبة الله</div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2 class="section-title">✨ مميزات المنصة</h2>
+            <p class="section-subtitle">أدوات متكاملة لقياس وتطوير السعادة المهنية</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <h4 class="feature-title">تقييم مرن</h4>
+                    <p class="feature-text">قيّم كل منزلة على حدة، واحفظ تقدمك، وأكمل في أي وقت</p>
+                </div>
+                
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <h4 class="feature-title">تحليل بصري</h4>
+                    <p class="feature-text">رسوم بيانية تفاعلية توضح مستواك ونقاط قوتك</p>
+                </div>
+                
+                <div class="feature-item">
+                    <span class="feature-icon">📝</span>
+                    <h4 class="feature-title">خطة تطوير</h4>
+                    <p class="feature-text">توصيات مخصصة وممارسات يومية لكل منزلة</p>
+                </div>
+                
+                <div class="feature-item">
+                    <span class="feature-icon">🎮</span>
+                    <h4 class="feature-title">تعلم تفاعلي</h4>
+                    <p class="feature-text">ألعاب ومواقف عملية لتعزيز الفهم والتطبيق</p>
+                </div>
+                
+                <div class="feature-item">
+                    <span class="feature-icon">🤲</span>
+                    <h4 class="feature-title">روحانية أصيلة</h4>
+                    <p class="feature-text">أدعية وأذكار مرتبطة بكل منزلة ومهمة</p>
+                </div>
+                
+                <div class="feature-item">
+                    <span class="feature-icon">💾</span>
+                    <h4 class="feature-title">حفظ تلقائي</h4>
+                    <p class="feature-text">لا تقلق، نتائجك محفوظة ويمكنك العودة في أي وقت</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">🌟</div>
+            <p class="footer-text">
+                <strong>مقياس السعادة المهنية - منازل الإحسان</strong><br>
+                منصة إسلامية أصيلة لبناء بيئة عمل إيمانية متميزة<br>
+                تم التطوير بعناية لأكاديمية الإحسان
+            </p>
+            <p style="margin-top: 20px; font-size: 0.95em; opacity: 0.8;">
+                © 2024 جميع الحقوق محفوظة | صُمم بـ ❤️ للارتقاء بالعمل إلى مرتبة العبادة
+            </p>
+        </div>
+    </div>
+
+<!-- ═══ PRINT BUTTON ═══ -->
+<style>
+.print-fab {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1C3D2A;
+  color: #F7F0E3;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 16px rgba(28,61,42,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: transform 0.2s, background 0.2s;
+}
+.print-fab:hover { background: #2E6642; transform: scale(1.08); }
+.print-fab::after {
+  content: 'طباعة';
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1C3D2A;
+  color: #F7F0E3;
+  font-family: 'Tajawal', 'Arial', sans-serif;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.print-fab:hover::after { opacity: 1; }
+
+@media print {
+  /* Hide interactive UI */
+  .print-fab,
+  button,
+  .sidebar,
+  .topbar,
+  .float-player,
+  #toast,
+  #installBanner,
+  .tabs-wrapper,
+  .app-header,
+  .share-btn,
+  nav,
+  .play-btn,
+  .ic-btn,
+  .cbtn,
+  .reset-btn,
+  .plb,
+  .pl-ctrls,
+  .pl-stats,
+  .chips,
+  .stats-strip,
+  .search-wrap,
+  .chip,
+  .wave-bar,
+  .card-audio-bar,
+  .card-foot,
+  .prog-track,
+  input[type="range"],
+  .tab-btn,
+  .action-nav,
+  .quiz-options button,
+  .option-btn,
+  .next-btn,
+  .start-btn,
+  .retry-btn,
+  .home-btn,
+  .nav-btn,
+  .quiz-nav,
+  .filter-bar,
+  .fab,
+  [class*="btn"],
+  [class*="button"],
+  [onclick] { display: none !important; }
+
+  /* Layout fixes */
+  body { background: white !important; color: #111 !important; }
+  .main, .content, .main-content, main, article, .container { 
+    padding: 0 !important; margin: 0 auto !important; 
+    width: 100% !important; max-width: 100% !important;
+  }
+  .sidebar { display: none !important; }
+  .hadith-card, .card, .question-card, .dua-card, .secret-card, .story-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    margin-bottom: 12px !important;
+    background: white !important;
+  }
+  .htext, .card-body, .dua-text, .story-text, .hadith-text {
+    font-family: 'Amiri', 'Traditional Arabic', serif !important;
+    font-size: 15pt !important;
+    line-height: 2.2 !important;
+    color: #111 !important;
+  }
+  h1, h2, h3 { color: #111 !important; }
+  a { color: #111 !important; text-decoration: none !important; }
+  * { animation: none !important; transition: none !important; }
+  @page { margin: 2cm; size: A4; }
+}
+</style>
+<button class="print-fab" onclick="window.print()" title="طباعة">🖨️</button>
+
+</body>
+</html>
